@@ -55,6 +55,19 @@ Web3Forms), put its endpoint in `action` instead. With `action` left as
 The script in `assets/js/main.js` handles the rest: validation, a hidden honeypot field for
 spam, the sending state, and success/error messages. No other change is needed.
 
+## Maintenance
+
+- **After editing `main.css` or `main.js`**, run `./scripts/version-assets.sh`. It stamps every
+  page's asset links with a content hash (`main.css?v=…`). Assets are served with a one-year
+  `immutable` cache, so without a new URL returning visitors keep the old file.
+- **Deploying:** pushing to `main` publishes the site. HTML is never cached by browsers; CSS/JS
+  are cached for a year, which is why the `?v=` stamp above matters.
+- **Canonical host is `https://www.veyonlabs.com`** — the apex redirects there. Use the `www`
+  form in canonicals, `og:url`, the sitemap and any new absolute links.
+- **New page:** copy an existing page's `<head>` (canonical, `og:*`, `og:image`), add it to
+  `sitemap.xml` with a `lastmod`, and link it from the nav or footer.
+- **Social card:** `assets/img/og-card.png` (1200×630) is the preview for every page.
+
 ## The design system
 
 The site is an editorial type system, not a component kit. Structure comes from hairline

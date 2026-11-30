@@ -138,7 +138,7 @@
       var data = new FormData(form);
 
       // Honeypot: real people leave this hidden field empty.
-      if (data.get("company_website")) {
+      if (data.get("_gotcha")) {
         say("success", "Thanks — we'll be in touch shortly.");
         form.reset();
         return;
