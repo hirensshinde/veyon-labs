@@ -40,15 +40,17 @@ python3 -m http.server 8000     # then visit http://localhost:8000
 
 ## Contact form
 
-The form works out of the box in fallback mode: it opens the visitor's mail client with the
-answers pre-filled. To have it submit directly instead, pick any form backend that accepts a
-`POST` of `FormData` and returns JSON — Formspree, Basin, Web3Forms, Netlify Forms — and put
-its endpoint in the form's `action`:
+The form posts to OneHostBox Forms, the site's host: enquiries land in the site's **Forms**
+inbox in the OneHostBox dashboard and are emailed to the account owner. The address is in the
+form's `action` (also shown under Site → Forms):
 
 ```html
-<!-- contact.html, ~line 120 -->
-<form class="form" data-contact-form action="https://formspree.io/f/abcdwxyz" method="POST">
+<form class="form" data-contact-form action="https://api.onehostbox.com/api/v1/forms/9b71ff62-6690-4943-bca1-070621231544" method="POST">
 ```
+
+The hidden `_form` field names the form in the inbox. To use another backend (Formspree, Basin,
+Web3Forms), put its endpoint in `action` instead. With `action` left as
+`https://formspree.io/f/YOUR_FORM_ID`, the form falls back to opening the visitor's mail client.
 
 The script in `assets/js/main.js` handles the rest: validation, a hidden honeypot field for
 spam, the sending state, and success/error messages. No other change is needed.
@@ -136,7 +138,7 @@ the pages.
 
 - [ ] Replace `hello@veyonlabs.com` throughout (footer, contact strip and `contact.html`).
       The phone number is already set to `+91 98249 98870`.
-- [ ] Point the contact form at a real endpoint (above).
+- [x] Point the contact form at a real endpoint (above).
 - [ ] **Review the legal pages** (`terms.html`, `privacy.html`, `refund.html`) with a lawyer, and
       confirm the refund terms (7-day refund on new Onehostbox subscriptions) match how you bill.
       Update the "Last updated" date whenever you change them.

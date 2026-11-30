@@ -177,7 +177,9 @@
 
       fetch(endpoint, {
         method: "POST",
-        body: data,
+        // URL-encoded rather than multipart: it's all text, and every form
+        // backend accepts it (OneHostBox Forms refuses multipart uploads).
+        body: new URLSearchParams(data),
         headers: { Accept: "application/json" }
       })
         .then(function (res) {
